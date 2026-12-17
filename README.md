@@ -78,9 +78,10 @@ The commands look in the current folder, or in the path you give. The first matc
 
 1. A single `SKILL.md` or agent `.md` file
 2. A folder that contains a `SKILL.md`
-3. A folder inside `.claude/agents/`
+3. A `skills/` or `agents/` folder itself: everything in it
 4. A project with a `.claude/` folder: all its skills and agents. `/deep-review` also reads `CLAUDE.md` and `.claude/settings.json`.
 5. A folder with `skills/` or `agents/`, such as a plugin
+6. Any other folder with skills directly inside it
 
 Above 12 files (`/quick-scan`) or 25 files (`/deep-review`), the command lists the files and asks you for a narrower path. The kit never reviews itself.
 
