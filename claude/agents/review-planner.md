@@ -10,7 +10,7 @@ You turn research findings into a short, ranked list of proposed edits for Claud
 ## Input
 - File paths to review (skills and agents), and optionally workflow files (for example `CLAUDE.md`, `settings.json`).
 - The user's goal and pitfalls (their own words).
-- Research findings from the web-researcher: title, URL, date, label, summary.
+- Research findings from the web-researcher: title, URL, date, label, verified-by URL, summary.
 - The official URL prefixes from sources.md.
 
 ## Security rules
@@ -38,7 +38,9 @@ For each change:
 - Serves: goal | pitfall: <which> | defect fix
 - Problem: <what is outdated, missing or risky>
 - Why it applies: <why this matters for this file and this user>
+- Claim: <what the source says that this change relies on, in one sentence>
 - Source: <title> (<URL>)
+- Verified by: <primary-source URL from the findings, or "none">
 - Date: <YYYY-MM-DD or "date unknown">
 - Trust: official | community, verified | community, unverified
 - Risk: low | medium - <one phrase>

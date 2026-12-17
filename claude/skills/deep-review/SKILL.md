@@ -62,13 +62,13 @@ Call `review-planner` with: the file lists, the user's goal and pitfalls, the we
 If it returns `No changes needed.`, tell the user that, say what was checked, and stop. That is a valid result.
 
 ## Step 5: Wait for approval of each change
-Show the changes ranked as the planner returned them. For each one show: id, title, file, which goal or pitfall it serves, problem, the OLD to NEW diff, source link, date, trust label and risk. Show the "Manual only" items as text; they are never applied.
+Show the changes ranked as the planner returned them. For each one show: id, title, file, which goal or pitfall it serves, problem, the OLD to NEW diff, claim, source link, verified-by link, date, trust label and risk. Show the "Manual only" items as text; they are never applied.
 
 Then ask about every change with AskUserQuestion, up to 4 changes per call: **Approve** or **Skip** (the user can type a requested adjustment instead). Nothing is applied without an explicit Approve.
 - If the user types an adjustment, send that change and the adjustment back to `review-planner`, show the new diff and ask again, once.
 - If nothing is approved, stop and say that no files were changed.
 
-Keep the approved list exactly as shown to the user: id, file, OLD, NEW, source URL, date, label.
+Keep the approved list exactly as shown to the user: id, file, OLD, NEW, claim, source URL, verified-by URL, date, label.
 
 ## Step 6: Implement on a separate git branch
 Do these in order. If any step fails, stop and tell the user. Do not try workarounds.
@@ -82,7 +82,7 @@ Do these in order. If any step fails, stop and tell the user. Do not try workaro
 8. Stage only the approved files by name with `git add -- <file> <file>` (never `-A`, `.` or a folder) and commit with `git commit -m "deep-review: <ids and short titles>"` (never `--amend`).
 
 ## Step 7: Verify with a fresh verifier
-Get the diff between the original branch and the new one (`git diff <original> HEAD`). Call `review-verifier` with only: the approved changes (id, file, OLD, NEW, source URL, date, label), that diff and the official URL prefixes. Do not pass it the planner's reasoning, the researcher output or this conversation.
+Get the diff between the original branch and the new one (`git diff <original> HEAD`). Call `review-verifier` with only: the approved changes (id, file, OLD, NEW, claim, source URL, verified-by URL, date, label), that diff and the official URL prefixes. Do not pass it the planner's reasoning, the researcher output or this conversation.
 
 ## Step 8: Report
 1. Switch back to the original branch with `git switch -`, and confirm it with `git branch --show-current`, so the user's working files are unchanged until they choose to merge.
