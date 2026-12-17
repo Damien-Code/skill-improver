@@ -1,6 +1,6 @@
 ---
 name: deep-review
-description: Deep review of the Claude Code skills, subagents and workflow in the current directory (or a given path) against recent AI development updates. Asks for your goal and pitfalls, proposes ranked diffs, applies only the changes you approve on a separate git branch, then has a fresh verifier check them.
+description: Deep review of the Claude Code skills, subagents and workflow in the current directory (or a given path) against recent AI development updates. Asks for your goal and pitfalls, proposes ranked diffs, applies only the changes you approve on a separate git branch, then has a fresh verifier check them. Also shows up to 3 ideas for new ways of working.
 argument-hint: [path]
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Agent AskUserQuestion Bash(git rev-parse --show-toplevel) Bash(git status *) Bash(git branch --show-current) Bash(git switch -c deep-review/*) Bash(git switch -) Bash(git add -- *) Bash(git commit -m *)
@@ -23,11 +23,18 @@ Follow "Find the files" in the shared rules, with `$ARGUMENTS` as the path. The 
 ## Step 1: Ask for the goal and pitfalls
 Read `.claude/review/sources.md` (start folder or project root first, then `~/.claude/review/sources.md`). If neither exists, tell the user and stop.
 
-Use AskUserQuestion with two questions. The user can always type their own answer.
+Use AskUserQuestion with three questions in one call. The user can always type their own answer.
 - **Goal** (single choice): for example more reliable results, lower cost or fewer tokens, simpler or faster workflow, safer behavior.
 - **Pitfalls** (multiple choice): for example skills do not trigger when expected, subagents return noisy or weak results, slow or too many tokens, outdated formats or fields, too many permission prompts.
+- **Ideas** (multiple choice), "What kind of new ideas do you want to see?":
+  - Whole-workflow changes: an orchestrator or graph that runs your skills
+  - New Claude Code features: including previews and things shown in keynotes
+  - Experimental concepts: patterns from blogs and the community, not proven yet
+  - None: skip ideas for this run
 
-Keep the user's exact words for the goal and pitfalls. They go to the planner, not to the web-researcher.
+  Leave this question out if sources.md has no explore themes.
+
+Keep the user's exact words for all answers. The goal and pitfalls go to the planner and the `MODE: IDEAS` call, never to the web-researcher.
 
 ## Step 2: Skill-reviewer: topics
 Call `skill-reviewer`:
@@ -41,9 +48,15 @@ Workflow files:
 Check the returned topics and domain context items: remove any line that quotes a file, contains a path or name, looks secret-like, or is not a short generic phrase. For domain context also remove anything that names a company, customer, person, product or internal system.
 
 ## Step 3: Web-researcher: updates
-Turn the user's goal and pitfalls into 2 to 5 more generic search topics (for example "reducing token use in Claude Code subagents"). Never include file names, project names or anything from the files. Show the user the full list of topics and domain context items that will be sent.
+Turn the user's goal and pitfalls into 2 to 5 more generic search topics (for example "reducing token use in Claude Code subagents"). Never include file names, project names or anything from the files. Show the user the full list of topics, domain context items and explore themes that will be sent.
 
-Call `web-researcher` with only: the cleaned topics (from files and from the goal/pitfalls), the cleaned domain context items, the contents of sources.md, today's date, the lookback window, and the item limit 20.
+Call `web-researcher` with only: the line `MODE: UPDATES`, the cleaned topics (from files and from the goal/pitfalls), the cleaned domain context items, the contents of sources.md, today's date, the lookback window, and the item limit 20.
+
+If the user chose only None for ideas, skip "Ideas to explore" in this run. Otherwise start it from the shared rules in the same message, with:
+- **Themes:** the explore themes that fit the chosen kinds of ideas. If no theme fits a choice, or the user typed their own answer, write it as one short generic theme.
+- **Focus:** the generic topics you made from the goal and pitfalls.
+
+Make its `MODE: IDEAS` call in the same message as the planner call in Step 4. Show the ideas once, at the end of the run: in the Step 8 report, or just before you stop if the run ends earlier.
 
 ## Step 4: Review-planner: proposed diffs
 Call `review-planner` with: the file lists, the user's goal and pitfalls, the web-researcher output, and the official URL prefixes (every URL in the primary section of sources.md).
@@ -85,5 +98,6 @@ Get the diff between the original branch and the new one (`git diff <original> H
    - keep it: `git merge <branch>`
    - discard it: `git branch -D <branch>`
 4. If the verifier did not return PASS, say clearly that the branch should not be merged before the user has looked at the flagged items.
+5. Show the "Ideas to explore" section from the shared rules.
 
 Finish with one line: "Nothing was merged or pushed."
