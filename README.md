@@ -86,7 +86,7 @@ Above 12 files (`/quick-scan`) or 25 files (`/deep-review`), the command lists t
 
 ## Safety
 
-These rules are instructions to Claude, except where a tool limit is named.
+These rules are instructions to Claude, except where a tool limit is named. Both commands share their security and file discovery rules in `review/rules.md`.
 
 - **Your files stay private.** `web-researcher` has no tools to read local files. It gets generic topics only, never file text, paths, or names. You see the topics that are sent.
 - **You approve every edit.** `review-implementer` can read and edit files but has no shell. Changes to `settings.json`, hooks, and permissions are only suggested.
@@ -122,7 +122,7 @@ If the research results look weak, try `model: sonnet` in `web-researcher.md`.
 |---|---|
 | `--project` | Install into `./.claude` of the current project |
 | `--dir PATH` | Install into `PATH/.claude` |
-| `--force` | Replace skill and agent files that you changed, and keep a `.bak` copy |
+| `--force` | Replace skill, agent and `review/rules.md` files that you changed, and keep a `.bak` copy |
 | `--reset-sources` | Replace `review/sources.md`, and keep a `.bak` copy |
 | `--dry-run` | Show what would happen, and write nothing |
 

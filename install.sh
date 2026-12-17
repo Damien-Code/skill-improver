@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Installs Skill improver (/quick-scan, /deep-review, 5 subagents, sources.md).
+# Installs Skill improver (/quick-scan, /deep-review, 5 subagents, rules.md, sources.md).
 #
 # Usage:
 #   ./install.sh                  install for all your projects  (~/.claude)   [default]
 #   ./install.sh --project        install into the current project (./.claude)
 #   ./install.sh --dir PATH       install into PATH/.claude
 # Options:
-#   --force           overwrite changed skill and agent files (a .bak copy is kept)
+#   --force           overwrite changed skill, agent and rules files (a .bak copy is kept)
 #   --reset-sources   also overwrite review/sources.md (a .bak copy is kept)
 #   --dry-run         show what would happen, write nothing
 #   -h, --help        show this help
@@ -43,6 +43,7 @@ agents/web-researcher.md
 agents/review-planner.md
 agents/review-implementer.md
 agents/review-verifier.md
+review/rules.md
 review/sources.md
 "
 
