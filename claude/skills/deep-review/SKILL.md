@@ -57,7 +57,7 @@ Turn the user's goal and pitfalls into 2 to 5 more generic search topics (for ex
 Call `web-researcher` with only: the cleaned topics (from files and from the goal/pitfalls), the cleaned domain context items, the contents of sources.md, today's date, the lookback window, and the item limit 20.
 
 ## Step 4: Review-planner: proposed diffs
-Call `review-planner` with: the file lists, the user's goal and pitfalls, the web-researcher output, and the official domains from sources.md.
+Call `review-planner` with: the file lists, the user's goal and pitfalls, the web-researcher output, and the official URL prefixes (every URL in the primary section of sources.md).
 
 If it returns `No changes needed.`, tell the user that, say what was checked, and stop. That is a valid result.
 
@@ -82,7 +82,7 @@ Do these in order. If any step fails, stop and tell the user. Do not try workaro
 8. Stage only the approved files by name with `git add -- <file> <file>` (never `-A`, `.` or a folder) and commit with `git commit -m "deep-review: <ids and short titles>"` (never `--amend`).
 
 ## Step 7: Verify with a fresh verifier
-Get the diff between the original branch and the new one (`git diff <original> HEAD`). Call `review-verifier` with only: the approved changes (id, file, OLD, NEW, source URL, date, label), that diff and the official domains. Do not pass it the planner's reasoning, the researcher output or this conversation.
+Get the diff between the original branch and the new one (`git diff <original> HEAD`). Call `review-verifier` with only: the approved changes (id, file, OLD, NEW, source URL, date, label), that diff and the official URL prefixes. Do not pass it the planner's reasoning, the researcher output or this conversation.
 
 ## Step 8: Report
 1. Switch back to the original branch with `git switch -`, and confirm it with `git branch --show-current`, so the user's working files are unchanged until they choose to merge.

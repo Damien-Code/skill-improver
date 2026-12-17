@@ -36,7 +36,7 @@ If nothing is found, tell the user which folder you looked in and that they can 
 Tell the user in one line what you are scanning, for example: "Scanning 3 skills and 2 agents in <folder>."
 
 ### 1. Read the source list
-Read `.claude/review/sources.md` in the start folder or its project root. If it is missing there, read `~/.claude/review/sources.md`. If neither exists, tell the user and stop. Note the official domains and the lookback window.
+Read `.claude/review/sources.md` in the start folder or its project root. If it is missing there, read `~/.claude/review/sources.md`. If neither exists, tell the user and stop. Note the official URL prefixes (every URL in the primary section) and the lookback window.
 
 ### 2. Skill-reviewer: topics
 Call the `skill-reviewer` subagent with this prompt:
@@ -61,7 +61,7 @@ Call the `skill-reviewer` subagent again with:
 MODE: COMPARE
 Files:
 <one path per line>
-Official domains: <domains from the primary section of sources.md>
+Official URL prefixes: <URLs from the primary section of sources.md>
 Findings:
 <web-researcher output>
 ```
