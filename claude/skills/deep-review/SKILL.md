@@ -54,6 +54,10 @@ If it returns `No changes needed.`, tell the user that, say what was checked, an
 Show the changes ranked as the planner returned them. For each one show: id, title, file, which goal or pitfall it serves, problem, the OLD to NEW diff, claim, source link, verified-by link, date, trust label and risk. Show the "Manual only" items as text; they are never applied.
 
 Then ask about every change with AskUserQuestion, up to 4 changes per call: **Approve** or **Skip** (the user can type a requested adjustment instead). Nothing is applied without an explicit Approve.
+- One call holds at most 4 questions. With more than 4 changes, first tell the user how many changes there are and how many rounds of questions follow (for example "6 changes, in 2 rounds: C1 to C4, then C5 and C6").
+- Make one AskUserQuestion call at a time: wait for the answers before you send the next round. Never send two in the same message, because the user then sees only the first.
+- Number each question's header by its place in the full list, for example `C5 (5/6)`.
+- Before Step 6, check that every change has an answer. If a round was cancelled or a change was not answered, name those changes and ask about them again. Never treat them as approved or skipped.
 - If the user types an adjustment, send that change and the adjustment back to `review-planner`, show the new diff and ask again, once.
 - If nothing is approved, stop and say that no files were changed.
 
