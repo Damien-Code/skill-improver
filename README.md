@@ -136,8 +136,7 @@ If the research results look weak, try `model: sonnet` in `web-researcher.md`.
 
 ## First use
 
-- Check the URLs in `review/sources.md`. They were written from memory.
-- Check that `web-researcher` returns usable Hacker News results. It reads them through the Algolia API.
+- The URLs in `review/sources.md` and the Hacker News API all responded on 2026-12-17. Sites move, so check them again if the research results look thin.
 - If a command or agent does not show up, restart Claude Code. Then check that the file's frontmatter is valid YAML.
 - If a project has its own agent with the same name, such as `skill-reviewer`, that agent replaces the one from this kit.
 - If your files are not in a git repo, `/deep-review` asks before it runs `git init`.
