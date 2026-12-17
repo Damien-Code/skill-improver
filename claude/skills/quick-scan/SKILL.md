@@ -1,6 +1,6 @@
 ---
 name: quick-scan
-description: Quick, read-only scan of the Claude Code skills and subagents in the current directory (or one given path) against recent AI development updates. Returns up to 3 suggestions, each with problem, fix, source link, date and trust label. Never edits files.
+description: Quick, read-only scan of the Claude Code skills and subagents in the current directory (or one given path) against recent AI development updates. Returns up to 3 suggestions, each with problem, fix, source link, date and trust label, plus up to 3 ideas for new ways of working. Never edits files.
 argument-hint: [path]
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Agent
@@ -35,14 +35,17 @@ It returns a topic list and a domain context list for the whole set. Check both:
 
 ### 3. Web-researcher: updates
 Call the `web-researcher` subagent with only:
+- the line `MODE: UPDATES`,
 - the cleaned topic list and the cleaned domain context list,
 - the contents of sources.md,
 - today's date and the lookback window.
 
-Do not include any file, path, name or excerpt. Tell the user in one short line each which topics and domain context items you are sending.
+Do not include any file, path, name or excerpt. Tell the user in one short line each which topics, domain context items and explore themes you are sending.
+
+In the same message, start "Ideas to explore" from the shared rules.
 
 ### 4. Skill-reviewer: compare
-Call the `skill-reviewer` subagent again with:
+Call the `skill-reviewer` subagent again, in the same message as the `MODE: IDEAS` call if there is one, with:
 ```
 MODE: COMPARE
 Files:
@@ -57,6 +60,8 @@ Show the skill-reviewer's result to the user as it is, in this shape:
 
 - If nothing applies: `No changes needed.` plus one sentence on what was checked.
 - Otherwise up to 3 suggestions in total (not per file). Each has: **File**, **Problem**, **Fix** (shown, not applied), **Why it applies to this file**, **Source** (link), **Date**, **Trust label** (`official`, `community, verified` or `community, unverified`).
+
+Then show the "Ideas to explore" section from the shared rules.
 
 Finish with one line: "No files were changed."
 
