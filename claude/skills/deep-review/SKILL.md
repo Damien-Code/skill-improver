@@ -3,7 +3,7 @@ name: deep-review
 description: Deep review of the Claude Code skills, subagents and workflow in the current directory (or a given path) against recent AI development updates. Asks for your goal and pitfalls, proposes ranked diffs, applies only the changes you approve on a separate git branch, then has a fresh verifier check them.
 argument-hint: [path]
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Agent AskUserQuestion Bash(git rev-parse *) Bash(git status *) Bash(git branch *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(git diff *) Bash(git log *)
+allowed-tools: Read Glob Grep Agent AskUserQuestion Bash(git rev-parse --show-toplevel) Bash(git status *) Bash(git branch --show-current) Bash(git switch -c deep-review/*) Bash(git switch -) Bash(git add -- *) Bash(git commit -m *)
 ---
 
 # /deep-review
@@ -79,13 +79,13 @@ Do these in order. If any step fails, stop and tell the user. Do not try workaro
 5. Call `review-implementer` with the approved edits only.
 6. If any edit says `NOT APPLIED`, report it. Continue only with the applied ones.
 7. Run `git status` and `git diff`. If a file outside the approved list changed, stop and report it. Do not commit.
-8. Stage only the approved files by name (never `git add -A` or `git add .`) and commit with a message like `deep-review: <ids and short titles>`.
+8. Stage only the approved files by name with `git add -- <file> <file>` (never `-A`, `.` or a folder) and commit with `git commit -m "deep-review: <ids and short titles>"` (never `--amend`).
 
 ## Step 7: Verify with a fresh verifier
 Get the diff between the original branch and the new one (`git diff <original> HEAD`). Call `review-verifier` with only: the approved changes (id, file, OLD, NEW, source URL, date, label), that diff and the official domains. Do not pass it the planner's reasoning, the researcher output or this conversation.
 
 ## Step 8: Report
-1. Switch back to the original branch (`git switch <original>`) so the user's working files are unchanged until they choose to merge.
+1. Switch back to the original branch with `git switch -`, and confirm it with `git branch --show-current`, so the user's working files are unchanged until they choose to merge.
 2. Report: the branch name, the commit, which changes were applied or not applied, and the verifier's result per change and overall (PASS, FAIL or UNVERIFIED, with the reasons for anything that is not PASS).
 3. Tell the user how to continue. You do none of this:
    - look at it: `git diff <original>..<branch>`
