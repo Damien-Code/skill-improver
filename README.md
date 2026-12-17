@@ -86,7 +86,7 @@ Above 12 files (`/quick-scan`) or 25 files (`/deep-review`), the command lists t
 
 ## Safety
 
-These rules are instructions to Claude, except where a tool limit is named.
+These rules are instructions to Claude, except where a tool limit is named. Both commands share their security and file discovery rules in `review/rules.md`.
 
 - **Your files stay private.** `web-researcher` has no tools to read local files. It gets generic topics only, never file text, paths, or names. You see the topics that are sent.
 - **You approve every edit.** `review-implementer` can read and edit files but has no shell. Changes to `settings.json`, hooks, and permissions are only suggested.
@@ -122,7 +122,7 @@ If the research results look weak, try `model: sonnet` in `web-researcher.md`.
 |---|---|
 | `--project` | Install into `./.claude` of the current project |
 | `--dir PATH` | Install into `PATH/.claude` |
-| `--force` | Replace skill and agent files that you changed, and keep a `.bak` copy |
+| `--force` | Replace skill, agent and `review/rules.md` files that you changed, and keep a `.bak` copy |
 | `--reset-sources` | Replace `review/sources.md`, and keep a `.bak` copy |
 | `--dry-run` | Show what would happen, and write nothing |
 
@@ -136,8 +136,7 @@ If the research results look weak, try `model: sonnet` in `web-researcher.md`.
 
 ## First use
 
-- Check the URLs in `review/sources.md`. They were written from memory.
-- Check that `web-researcher` returns usable Hacker News results. It reads them through the Algolia API.
+- The URLs in `review/sources.md` and the Hacker News API all responded on 2026-12-17. Sites move, so check them again if the research results look thin.
 - If a command or agent does not show up, restart Claude Code. Then check that the file's frontmatter is valid YAML.
 - If a project has its own agent with the same name, such as `skill-reviewer`, that agent replaces the one from this kit.
 - If your files are not in a git repo, `/deep-review` asks before it runs `git init`.

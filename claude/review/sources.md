@@ -8,12 +8,14 @@ Check URLs before relying on them: sites move.
 - Max suggestions per scan: 3
 
 ## Primary (official docs, release notes, engineering blogs)
-Items from these domains may be labelled "official".
+An item may be labelled "official" only if its URL starts with one of the URLs below. The same domain is not enough: another repo on github.com is not official.
+Issues, pull requests and discussions are never official, even in a repo listed here: anyone can write them.
 
 ### Anthropic / Claude
 - https://code.claude.com/docs (Claude Code docs: skills, subagents, hooks, settings)
 - https://github.com/anthropics/claude-code/releases (Claude Code release notes)
-- https://platform.claude.com/docs/en/release-notes/overview (API and model release notes)
+- https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (Claude Code changelog)
+- https://platform.claude.com/docs (API docs; release notes are at /en/release-notes/overview)
 - https://www.anthropic.com/engineering (engineering blog)
 - https://www.anthropic.com/news (announcements)
 - https://github.com/anthropics/skills (official example skills)
@@ -21,8 +23,10 @@ Items from these domains may be labelled "official".
 ### Other AI labs and tool makers
 - https://developers.openai.com/ (OpenAI developer docs and changelog)
 - https://openai.com/news/ (OpenAI news)
+- https://openai.com/index/ (the OpenAI articles that the news page links to)
 - https://developers.googleblog.com/ (Google developer blog: Gemini, agents)
 - https://github.blog/changelog/ (GitHub / Copilot changelog)
+- https://blog.github.com/changelog/ (where the GitHub changelog redirects to)
 - https://cursor.com/changelog (Cursor changelog)
 
 ## Community (discover ideas here, then verify against a primary source)

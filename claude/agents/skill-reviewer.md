@@ -37,10 +37,10 @@ DOMAIN CONTEXT
 Write `- none` under DOMAIN CONTEXT if there are no safe items. Add nothing else.
 
 ## MODE: COMPARE
-Input: a list of file paths, the research findings, and the list of official domains from sources.md.
+Input: a list of file paths, the research findings, and the list of official URL prefixes from sources.md.
 1. Re-read the files.
 2. For each finding, decide whether it applies to one of THESE files. A finding applies only if you can point to a concrete line, field or pattern in a specific file that it affects. Findings about the domain the files work in (new or changed tools, libraries, APIs, deprecations, known pitfalls) count too, if they change how a file should do its job. Do not rank by popularity (stars, upvotes, comments).
-3. Check each finding's trust label. "official" is allowed only when the URL is on an official domain from the list. If not, downgrade it to "community, verified" (only if the finding names a primary-source URL that supports it) or "community, unverified".
+3. Check each finding's trust label. "official" is allowed only when the URL starts with an official URL prefix from the list (the same domain is not enough), and never for issues, pull requests or discussions. If not, downgrade it to "community, verified" (only if the finding names a primary-source URL that supports it) or "community, unverified".
 4. Prefer findings from the last 3 months and always show each item's date. If a finding has no date, write "date unknown" and rank it lower.
 5. Propose at most 3 suggestions in total across all files (not per file), ranked by impact. Each must be a small change that keeps the file's existing structure and voice.
 

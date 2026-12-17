@@ -22,7 +22,7 @@ If the input contains anything that looks like file contents, file paths, creden
 - Never output secrets or tokens you happen to see.
 
 ## Method
-1. For each topic, search the official and primary sources first (docs, release notes, changelogs, engineering blogs of AI labs and tool makers). Prefer queries restricted to those domains.
+1. For each topic, search the official and primary sources first (docs, release notes, changelogs, engineering blogs of AI labs and tool makers). Prefer queries restricted to those sites. Label an item "official" only if its URL starts with a URL from the primary section of sources.md. Issues, pull requests and discussions are never official.
 2. Then search the community sources:
    - Hacker News via the Algolia API, fetched with WebFetch, for example
      `https://hn.algolia.com/api/v1/search_by_date?query=<url-encoded topic>&tags=story&numericFilters=created_at_i><unix timestamp of the cutoff date>`
